@@ -1,11 +1,5 @@
-<!DOCTYPE HTML>
-<!--
-	Spectral by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
 <!doctype html>
-<!-- 基于 Spectral by HTML5 UP | html5up.net | CC BY 3.0 -->
+<!-- 基于 Spectral by HTML5 UP | html5up.net | @ajlkn | CC BY 3.0 -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -19,12 +13,12 @@
 
     body {
       margin: 0;
-      color: #202822;
-      background: #ccd5cf;
+      background: #345e88;
+      color: #111;
       font-family: "Helvetica Neue", Arial, sans-serif;
     }
 
-    /* 第一部分：海边横幅 */
+    /* 第一部分：海边双马横幅 */
     .hero {
       position: relative;
       isolation: isolate;
@@ -44,8 +38,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-
-      /* 数值越大，画面越靠近原图底部，保留更多倒影 */
       object-position: center 83%;
     }
 
@@ -70,38 +62,43 @@
     }
 
     .hero-title p {
-      margin: 0.4em 0 0 0.2em;
-      font-size: clamp(0.9rem, 2vw, 2rem);
+      margin: 0.2em 0 0 0.12em;
+      font-size: clamp(24px, 4.5vw, 72px);
       font-weight: 400;
+      line-height: 1.1;
     }
 
-    /* 第二部分：窗帘、双手和五个项目框 */
+    /* 第二部分：天空背景、双手和五个项目框 */
     .projects {
+      --sky-image: url("images/sky.jpg");
+      --frame-width: 4px;
+
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background: #c6d1cb;
+      background: #345e88;
     }
 
-    /* 宽屏上把窗帘的颜色延伸到画面两侧 */
+    /* 宽屏两侧的模糊背景 */
     .projects::before {
       content: "";
       position: absolute;
       inset: -35px;
       z-index: -1;
-      background: url("images/back.jpg") center / cover;
+      background: var(--sky-image) center / cover no-repeat;
       filter: blur(30px);
       opacity: 0.55;
     }
 
+    /* 中间画布与天空原图比例一致，保留完整浏览器边框 */
     .project-board {
       position: relative;
       isolation: isolate;
-      width: min(100%, 850px);
-      aspect-ratio: 4 / 5;
+      width: min(100%, 1024px);
+      aspect-ratio: 1024 / 690;
       margin-inline: auto;
       overflow: hidden;
-      background: #cad4cd url("images/back.jpg") center / cover;
+      background: #345e88 var(--sky-image) center / contain no-repeat;
     }
 
     .hands {
@@ -116,6 +113,7 @@
       transform: translateX(-50%);
     }
 
+    /* 连线与画布同步缩放，线宽固定为 1px */
     .project-lines {
       position: absolute;
       inset: 0;
@@ -126,11 +124,12 @@
 
     .project-lines path {
       fill: none;
-      stroke: #222922;
-      stroke-width: 1;
+      stroke: #000;
+      stroke-width: 1px;
       vector-effect: non-scaling-stroke;
     }
 
+    /* 五个项目共用 4px 黑色边框 */
     .project {
       position: absolute;
       left: var(--x);
@@ -138,8 +137,8 @@
       width: var(--w);
       height: var(--h);
       margin: 0;
-      border: 1px solid #222922;
-      background: rgb(255 252 239 / 6%);
+      border: var(--frame-width) solid #000;
+      background: transparent;
     }
 
     .project img {
@@ -151,11 +150,11 @@
 
     .project figcaption {
       position: absolute;
-      left: -1px;
-      top: 100%;
+      left: calc(0px - var(--frame-width));
+      top: calc(100% + var(--frame-width));
       padding: 2px 5px;
-      color: #202822;
-      background: rgb(248 247 233 / 90%);
+      background: #faf8ed;
+      color: #111;
       font-family: "Courier New", monospace;
       font-size: clamp(10px, 1.4vw, 14px);
       line-height: 1.25;
@@ -170,7 +169,7 @@
       <img
         class="hero-photo"
         src="images/horses.jpg"
-        alt="一黑一白两匹马沿着海岸奔跑"
+        alt="一黑一白两匹马沿海岸奔跑"
       >
       <div class="hero-title">
         <h1>YAN YUMENG</h1>
@@ -180,12 +179,16 @@
 
     <section class="projects" aria-label="作品集项目">
       <div class="project-board">
-        <img class="hands" src="images/hands.png" alt="向上摊开的双手">
+        <img
+          class="hands"
+          src="images/hands.png"
+          alt="向上摊开的双手"
+        >
 
-        <!-- 连线和框共用同一块画布，会随屏幕等比缩放 -->
         <svg
           class="project-lines"
           viewBox="0 0 100 125"
+          preserveAspectRatio="none"
           aria-hidden="true"
         >
           <path d="
@@ -197,38 +200,51 @@
           "/>
         </svg>
 
-        <!-- 调整 x、y 可以移动框，调整 w、h 可以改变框的大小 -->
-        <figure class="project"
-          style="--x:4%; --y:42.4%; --w:22%; --h:18.4%">
-          <!-- 第一张作品准备好后，取消下一行的注释 -->
+        <!-- 上传作品图后，去掉对应 img 标签两侧的注释符号 -->
+        <figure
+          class="project"
+          style="--x: 4%; --y: 42.4%; --w: 22%; --h: 18.4%;"
+        >
           <!-- <img src="images/project-01.jpg" alt="第一件作品"> -->
           <figcaption>(01)</figcaption>
         </figure>
 
-        <figure class="project"
-          style="--x:27%; --y:16.8%; --w:21%; --h:16.8%">
+        <figure
+          class="project"
+          style="--x: 27%; --y: 16.8%; --w: 21%; --h: 16.8%;"
+        >
           <!-- <img src="images/project-02.jpg" alt="第二件作品"> -->
           <figcaption>(02)</figcaption>
         </figure>
 
-        <figure class="project"
-          style="--x:58%; --y:10.4%; --w:21%; --h:18.4%">
+        <figure
+          class="project"
+          style="--x: 58%; --y: 10.4%; --w: 21%; --h: 18.4%;"
+        >
           <!-- <img src="images/project-03.jpg" alt="第三件作品"> -->
           <figcaption>(03)</figcaption>
         </figure>
 
-        <figure class="project"
-          style="--x:73%; --y:44.8%; --w:23%; --h:17.6%">
+        <figure
+          class="project"
+          style="--x: 73%; --y: 44.8%; --w: 23%; --h: 17.6%;"
+        >
           <!-- <img src="images/project-04.jpg" alt="第四件作品"> -->
           <figcaption>(04)</figcaption>
         </figure>
 
-        <figure class="project"
-          style="--x:35%; --y:77.6%; --w:28%; --h:16%">
+        <figure
+          class="project"
+          style="--x: 35%; --y: 77.6%; --w: 28%; --h: 16%;"
+        >
           <!-- <img src="images/project-05.jpg" alt="第五件作品"> -->
           <figcaption>(05)</figcaption>
         </figure>
       </div>
+    </section>
+  </main>
+</body>
+</html>
     </section>
   </main>
 </body>
