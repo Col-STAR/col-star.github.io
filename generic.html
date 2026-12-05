@@ -4,89 +4,232 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
-	<head>
-		<title>Generic - Spectral by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!doctype html>
+<!-- 基于 Spectral by HTML5 UP | html5up.net | CC BY 3.0 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YAN YUMENG — portfolio</title>
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-				<!-- Header -->
-					<header id="header">
-						<h1><a href="index.html">Spectral</a></h1>
-						<nav id="nav">
-							<ul>
-								<li class="special">
-									<a href="#menu" class="menuToggle"><span>Menu</span></a>
-									<div id="menu">
-										<ul>
-											<li><a href="index.html">Home</a></li>
-											<li><a href="generic.html">Generic</a></li>
-											<li><a href="elements.html">Elements</a></li>
-											<li><a href="#">Sign Up</a></li>
-											<li><a href="#">Log In</a></li>
-										</ul>
-									</div>
-								</li>
-							</ul>
-						</nav>
-					</header>
+    body {
+      margin: 0;
+      color: #202822;
+      background: #ccd5cf;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
 
-				<!-- Main -->
-					<article id="main">
-						<header>
-							<h2>Generic Page</h2>
-							<p>Aliquam ut ex ut interdum donec amet imperdiet eleifend</p>
-						</header>
-						<section class="wrapper style5">
-							<div class="inner">
+    /* 第一部分：海边横幅 */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #7795a4;
+      color: #fff9e9;
+    }
 
-								<h3>Lorem ipsum dolor</h3>
-								<p>Morbi mattis mi consectetur tortor elementum, varius pellentesque velit convallis. Aenean tincidunt lectus auctor mauris maximus, ac scelerisque ipsum tempor. Duis vulputate ex et ex tincidunt, quis lacinia velit aliquet. Duis non efficitur nisi, id malesuada justo. Maecenas sagittis felis ac sagittis semper. Curabitur purus leo, tempus sed finibus eget, fringilla quis risus. Maecenas et lorem quis sem varius sagittis et a est. Maecenas iaculis iaculis sem. Donec vel dolor at arcu tincidunt bibendum. Interdum et malesuada fames ac ante ipsum primis in faucibus. Fusce ut aliquet justo. Donec id neque ipsum. Integer eget ultricies odio. Nam vel ex a orci fringilla tincidunt. Aliquam eleifend ligula non velit accumsan cursus. Etiam ut gravida sapien.</p>
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
 
-								<p>Vestibulum ultrices risus velit, sit amet blandit massa auctor sit amet. Sed eu lectus sem. Phasellus in odio at ipsum porttitor mollis id vel diam. Praesent sit amet posuere risus, eu faucibus lectus. Vivamus ex ligula, tempus pulvinar ipsum in, auctor porta quam. Proin nec dui cursus, posuere dui eget interdum. Fusce lectus magna, sagittis at facilisis vitae, pellentesque at etiam. Quisque posuere leo quis sem commodo, vel scelerisque nisi scelerisque. Suspendisse id quam vel tortor tincidunt suscipit. Nullam auctor orci eu dolor consectetur, interdum ullamcorper ante tincidunt. Mauris felis nec felis elementum varius.</p>
+      /* 数值越大，画面越靠近原图底部，保留更多倒影 */
+      object-position: center 83%;
+    }
 
-								<hr />
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 0;
+      z-index: -1;
+      background: linear-gradient(transparent, rgb(17 30 38 / 48%));
+    }
 
-								<h4>Feugiat aliquam</h4>
-								<p>Nam sapien ante, varius in pulvinar vitae, rhoncus id massa. Donec varius ex in mauris ornare, eget euismod urna egestas. Etiam lacinia tempor ipsum, sodales porttitor justo. Aliquam dolor quam, semper in tortor eu, volutpat efficitur quam. Fusce nec fermentum nisl. Aenean erat diam, tempus aliquet erat.</p>
+    .hero-title {
+      padding: 0 4vw 3vw;
+    }
 
-								<p>Etiam iaculis nulla ipsum, et pharetra libero rhoncus ut. Phasellus rutrum cursus velit, eget condimentum nunc blandit vel. In at pulvinar lectus. Morbi diam ante, vulputate et imperdiet eget, fermentum non dolor. Ut eleifend sagittis tincidunt. Sed viverra commodo mi, ac rhoncus justo. Duis neque ligula, elementum ut enim vel, posuere finibus justo. Vivamus facilisis maximus nibh quis pulvinar. Quisque hendrerit in ipsum id tellus facilisis fermentum. Proin mauris dui, at vestibulum sit amet, auctor bibendum neque.</p>
+    .hero-title h1 {
+      margin: 0;
+      font-size: clamp(2rem, 10vw, 12rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.065em;
+    }
 
-							</div>
-						</section>
-					</article>
+    .hero-title p {
+      margin: 0.4em 0 0 0.2em;
+      font-size: clamp(0.9rem, 2vw, 2rem);
+      font-weight: 400;
+    }
 
-				<!-- Footer -->
-					<footer id="footer">
-						<ul class="icons">
-							<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-							<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-							<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-							<li><a href="#" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-						</ul>
-						<ul class="copyright">
-							<li>&copy; Untitled</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-						</ul>
-					</footer>
+    /* 第二部分：窗帘、双手和五个项目框 */
+    .projects {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #c6d1cb;
+    }
 
-			</div>
+    /* 宽屏上把窗帘的颜色延伸到画面两侧 */
+    .projects::before {
+      content: "";
+      position: absolute;
+      inset: -35px;
+      z-index: -1;
+      background: url("images/curtain.jpg") center / cover;
+      filter: blur(30px);
+      opacity: 0.55;
+    }
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+    .project-board {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 850px);
+      aspect-ratio: 4 / 5;
+      margin-inline: auto;
+      overflow: hidden;
+      background: #cad4cd url("images/curtain.jpg") center / cover;
+    }
 
-	</body>
+    .hands {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      z-index: -1;
+      width: 90%;
+      height: 86%;
+      object-fit: contain;
+      object-position: center bottom;
+      transform: translateX(-50%);
+    }
+
+    .project-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .project-lines path {
+      fill: none;
+      stroke: #222922;
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .project {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      height: var(--h);
+      margin: 0;
+      border: 1px solid #222922;
+      background: rgb(255 252 239 / 6%);
+    }
+
+    .project img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .project figcaption {
+      position: absolute;
+      left: -1px;
+      top: 100%;
+      padding: 2px 5px;
+      color: #202822;
+      background: rgb(248 247 233 / 90%);
+      font-family: "Courier New", monospace;
+      font-size: clamp(10px, 1.4vw, 14px);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <main id="page-wrapper">
+    <header class="hero">
+      <img
+        class="hero-photo"
+        src="images/horses.jpg"
+        alt="一黑一白两匹马沿着海岸奔跑"
+      >
+      <div class="hero-title">
+        <h1>YAN YUMENG</h1>
+        <p>portfolio</p>
+      </div>
+    </header>
+
+    <section class="projects" aria-label="作品集项目">
+      <div class="project-board">
+        <img class="hands" src="images/hands.png" alt="向上摊开的双手">
+
+        <!-- 连线和框共用同一块画布，会随屏幕等比缩放 -->
+        <svg
+          class="project-lines"
+          viewBox="0 0 100 125"
+          aria-hidden="true"
+        >
+          <path d="
+            M 26 53 L 31 42
+            M 48 28 L 58 22
+            M 74 36 L 83 56
+            M 73 78 L 56 97
+            M 35 97 L 18 76
+          "/>
+        </svg>
+
+        <!-- 调整 x、y 可以移动框，调整 w、h 可以改变框的大小 -->
+        <figure class="project"
+          style="--x:4%; --y:42.4%; --w:22%; --h:18.4%">
+          <!-- 第一张作品准备好后，取消下一行的注释 -->
+          <!-- <img src="images/project-01.jpg" alt="第一件作品"> -->
+          <figcaption>(01)</figcaption>
+        </figure>
+
+        <figure class="project"
+          style="--x:27%; --y:16.8%; --w:21%; --h:16.8%">
+          <!-- <img src="images/project-02.jpg" alt="第二件作品"> -->
+          <figcaption>(02)</figcaption>
+        </figure>
+
+        <figure class="project"
+          style="--x:58%; --y:10.4%; --w:21%; --h:18.4%">
+          <!-- <img src="images/project-03.jpg" alt="第三件作品"> -->
+          <figcaption>(03)</figcaption>
+        </figure>
+
+        <figure class="project"
+          style="--x:73%; --y:44.8%; --w:23%; --h:17.6%">
+          <!-- <img src="images/project-04.jpg" alt="第四件作品"> -->
+          <figcaption>(04)</figcaption>
+        </figure>
+
+        <figure class="project"
+          style="--x:35%; --y:77.6%; --w:28%; --h:16%">
+          <!-- <img src="images/project-05.jpg" alt="第五件作品"> -->
+          <figcaption>(05)</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
 </html>
