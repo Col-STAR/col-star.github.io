@@ -71,7 +71,7 @@
     /* 第二部分：天空背景、双手和五个项目框 */
     .projects {
       --sky-image: url("images/sky.jpg");
-      --frame-width: 4px;
+      --frame-width: 2px; /* 改粗细 ①：五个黑色方框的边线。改这里的 2px */
 
       position: relative;
       isolation: isolate;
@@ -90,7 +90,7 @@
       opacity: 0.55;
     }
 
-    /* 中间画布与天空原图比例一致，保留完整浏览器边框 */
+    /* 中间画布按天空原图比例完整显示 */
     .project-board {
       position: relative;
       isolation: isolate;
@@ -113,7 +113,6 @@
       transform: translateX(-50%);
     }
 
-    /* 连线与画布同步缩放，线宽固定为 1px */
     .project-lines {
       position: absolute;
       inset: 0;
@@ -125,11 +124,10 @@
     .project-lines path {
       fill: none;
       stroke: #000;
-      stroke-width: 1px;
+      stroke-width: 2px; /* 改粗细 ②：方框之间的黑色连线。改这里的 2px */
       vector-effect: non-scaling-stroke;
     }
 
-    /* 五个项目共用 4px 黑色边框 */
     .project {
       position: absolute;
       left: var(--x);
@@ -241,10 +239,6 @@
           <figcaption>(05)</figcaption>
         </figure>
       </div>
-    </section>
-  </main>
-</body>
-</html>
     </section>
   </main>
 </body>
